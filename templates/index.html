@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Stress Level Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            background: #ffffff;
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #246b45;
+        }
+        h3 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Stress Level Predictor</h2>
+
+    <form method="POST">
+        <input type="number" step="0.1" name="sleep_hours" placeholder="Sleep Hours per Day" required>
+        <input type="number" step="0.1" name="study_hours" placeholder="Study Hours per Day" required>
+        <input type="number" step="0.1" name="screen_time" placeholder="Screen Time (hrs/day)" required>
+        <input type="number" step="5" min="0" max="100" name="attendance" placeholder="Attendance (%)" required>
+        <input type="number" step="0.1" name="physical_activity" placeholder="Physical Activity (hrs/day)" required>
+        <input type="number" step="0.1" name="caffeine" placeholder="Caffeine Intake (cups/day)" required>
+        <input type="number" step="0.1" name="social" placeholder="Social Interaction (hrs/day)" required>
+        <input type="number" step="5" min="0" max="100" name="past_score" placeholder="Previous Exam Score (%)" required>
+        <input type="number" step="1" min="1" max="5" name="mood" placeholder="Mood Level (1–5)" required>
+
+        <br><br>
+        <button type="submit">Predict Stress Level</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Stress Level: <b>{{ prediction }}</b></h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
